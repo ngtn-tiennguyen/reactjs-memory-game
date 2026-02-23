@@ -1,23 +1,21 @@
-import logo from './logo.svg';
+import { useState } from "react";
 import './App.css';
+import MemoryGame from "./components/MemoryGame";
 
 function App() {
+  const [gameKey, setGameKey] = useState(0);
+
+  const handleReset = () => {
+    setGameKey(prev => prev + 1);
+  };
+  
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <button className="pixel-btn" onClick={handleReset}>
+        Reset
+      </button>
+
+      <MemoryGame key={gameKey} />
     </div>
   );
 }

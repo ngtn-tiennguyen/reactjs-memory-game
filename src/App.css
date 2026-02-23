@@ -1,38 +1,160 @@
+:root {
+  --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --color-text: #222;
+  --color-text-white: #fff;
+  --color-bg-body: #c0cff7;
+  --color-heading: #123456;
+  --color-card-border: #ffffff;
+  --color-card-gradient: linear-gradient(to top, #a18cd1 0%, #fbc2eb 100%);
+  --color-card-match: #83da5f;
+  --color-card-mismatch: #fa5f5f;
+  --color-black: #000;
+  --card-width: 150px;
+  --card-height: 200px;
+  --card-image-size: 130px;
+  --gradient-animated: linear-gradient(90deg, #6a85f1, #a777e3, #6a85f1);
+  --background-card: url('../public/stardew_valley.jpg');
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-bg-body);
+  font-family: var(--font-main);
+  color: var(--color-text);
+}
+
 .App {
+  margin: 2rem;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.game {
+  margin-top: 15px;
+  height: 90vh;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.cards {
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, var(--card-width));
+  gap: 20px;
+  place-content: center;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.card {
+  height: var(--card-height);
+  width: var(--card-width);
+  border: 8px solid var(--color-card-border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transform: rotateY(180deg);
+  animation: 3s flipCard linear;
+  transition: transform 0.5s;
+  background: var(--background-card);
+  background-size: cover;
+}
+
+.card img {
+  height: var(--card-image-size);
+  width: var(--card-image-size);
+  visibility: hidden;
+  animation: 3s hideImage linear;
+}
+
+@keyframes flipCard {
+	0%,
+	70% {
+		transform: rotateY(0);
+		background: var(--color-card-gradient);
+	}
+	100% {
+		transform: rotateY(180deg);
+		background: var(--background-card);
+		background-size: cover;
+	}
+}
+
+@keyframes hideImage {
+	0% {
+		visibility: visible;
+	}
+	85% {
+		visibility: hidden;
+	}
+}
+
+.card.flipped {
+	transform: rotate(0);
+	background: var(--color-card-gradient);
+}
+
+.card.flipped img {
+	visibility: visible;
+}
+
+.card.match {
+	background: var(--color-card-match);
+}
+
+.card.mismatch {
+	background: var(--color-card-mismatch);
+}
+
+.pixel-btn {
+  position: fixed;
+  left: 12%;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: var(--font-main);
+  background: var(--color-card-gradient);
+  color: var(--color-text-white);
+  border: 4px solid var(--color-black);
+  box-shadow: 
+    4px 4px 0px var(--color-black),
+    8px 8px 0px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: all 0.1s ease-in-out;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.pixel-btn:active {
+  box-shadow: 
+    2px 2px 0px var(--color-black);
+  transform: translateY(-50%) translate(2px, 2px);
+}
+
+h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  background: var(--gradient-animated);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  animation: gradientMove 3s linear infinite;
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% center;
   }
-  to {
-    transform: rotate(360deg);
+  100% {
+    background-position: 200% center;
   }
 }
